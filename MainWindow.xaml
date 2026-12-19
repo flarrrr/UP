@@ -1,0 +1,64 @@
+<Window x:Class="ObuvStore.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="ООО «Обувь» • Вход" FontFamily="Times New Roman" FontSize="17" Width="1080" Height="740" MinHeight="570" MinWidth="880" WindowStartupLocation="CenterScreen">
+ <Grid Margin="24,12">
+  <StackPanel x:Name="SignIn" Width="345" VerticalAlignment="Center">
+   <Image x:Name="LoginLogo" Height="95" Stretch="Uniform"/>
+   <TextBlock Text="ООО «Обувь»" FontSize="34" HorizontalAlignment="Center" Margin="0,10"/>
+   <Border Height="4" Background="#7FFF00"/>
+   <TextBlock Text="Логин" Margin="0,16,0,4"/>
+   <TextBox x:Name="Email"/>
+   <TextBlock Text="Пароль" Margin="0,12,0,4"/>
+   <PasswordBox x:Name="Password" Padding="6"/>
+   <Button Content="Войти" Margin="0,24,0,8" IsDefault="True" Click="Enter"/>
+   <Button Content="Продолжить как гость" Background="#EEE" Margin="0" Click="Guest"/>
+  </StackPanel>
+  <DockPanel x:Name="Workspace" Visibility="Collapsed">
+   <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+    <Image x:Name="Logo" Width="64" Height="64" Stretch="Uniform"/>
+    <Button DockPanel.Dock="Right" Content="Выйти" Click="Logout" Background="#EEE" VerticalAlignment="Center"/>
+    <TextBlock x:Name="Identity" DockPanel.Dock="Right" TextAlignment="Right" VerticalAlignment="Center" Margin="8"/>
+    <TextBlock x:Name="Heading" FontSize="31" VerticalAlignment="Center" Margin="16,0"/>
+   </DockPanel>
+   <Border DockPanel.Dock="Top" Height="4" Background="#7FFF00"/>
+   <WrapPanel DockPanel.Dock="Top" x:Name="Actions" Margin="0,8">
+    <Button x:Name="Switch" Click="Toggle"/>
+    <StackPanel Orientation="Horizontal" x:Name="Tools">
+     <TextBox x:Name="Search" Width="175" Margin="4" TextChanged="Filter" ToolTip="Поиск по товарам"/>
+     <ComboBox x:Name="Supplier" Margin="4" Width="175" SelectionChanged="Filter"/>
+     <ComboBox x:Name="Sort" Margin="4" SelectedIndex="0" SelectionChanged="Filter">
+      <ComboBoxItem>По артикулу</ComboBoxItem>
+      <ComboBoxItem>Остаток ↑</ComboBoxItem>
+      <ComboBoxItem>Остаток ↓</ComboBoxItem>
+     </ComboBox>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" x:Name="Admin">
+     <Button Content="Добавить" Click="Add"/>
+     <Button Content="Изменить" Click="Edit"/>
+     <Button Content="Удалить" Click="Remove" Background="#FFE6E2"/>
+    </StackPanel>
+   </WrapPanel>
+   <TextBlock DockPanel.Dock="Bottom" Margin="4,8" x:Name="Count"/>
+   <ListBox x:Name="Cards" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="Edit">
+    <ListBox.ItemTemplate>
+     <DataTemplate>
+      <Border Background="{Binding Fill}" BorderBrush="#CBD6CF" BorderThickness="1" Padding="12" Margin="1,3">
+       <DockPanel>
+        <Image Source="{Binding Picture}" Width="125" Height="103" Margin="0,0,18,0" Visibility="{Binding ShowPhoto}"/>
+        <StackPanel DockPanel.Dock="Right" Width="165" VerticalAlignment="Center">
+         <TextBlock Text="{Binding Badge}" FontSize="21" FontWeight="Bold" TextAlignment="Right"/>
+         <TextBlock Text="{Binding OldPrice}" Foreground="DarkRed" TextDecorations="Strikethrough" TextAlignment="Right"/>
+         <TextBlock Text="{Binding Price}" FontSize="22" TextAlignment="Right"/>
+        </StackPanel>
+        <StackPanel VerticalAlignment="Center">
+         <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="20" TextWrapping="Wrap"/>
+         <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,5"/>
+         <TextBlock Text="{Binding Footer}" TextWrapping="Wrap"/>
+        </StackPanel>
+       </DockPanel>
+      </Border>
+     </DataTemplate>
+    </ListBox.ItemTemplate>
+   </ListBox>
+  </DockPanel>
+ </Grid>
+</Window>
